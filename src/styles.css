@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/*
+ * Engineered Building Design — design tokens.
+ * Values come from the EBD design system (project/ds/ebd/tokens.json).
+ * Light is the default; `.dark` on <html> switches every token.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: oklch(0.986 0.002 247);
+  --foreground: oklch(0.21 0.03 258);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.44 0.14 258);
+  --primary-hover: oklch(0.38 0.13 258);
+  --primary-foreground: oklch(0.985 0.005 247);
+  --accent: oklch(0.94 0.02 253);
+  --row-stripe: oklch(0.94 0.02 253 / 0.5);
+  --muted: oklch(0.965 0.006 247);
+  --muted-foreground: oklch(0.48 0.025 258);
+  --border: oklch(0.9 0.01 253);
+  --input: oklch(0.76 0.015 253);
+  --selection: oklch(0.44 0.14 258 / 0.12);
+  --ebd-red: #dc2626;
+  --pos: oklch(0.62 0.17 145);
+  --pos-tint: oklch(0.62 0.17 145 / 0.15);
+  --pos-strong: oklch(0.5 0.2 145);
+  --neg: oklch(0.55 0.22 27);
+  --neg-tint: oklch(0.55 0.22 27 / 0.08);
+  --warn: oklch(0.52 0.12 65);
+  --warn-tint: oklch(0.72 0.16 65 / 0.16);
+  --state-action: oklch(0.52 0.24 300);
+  --section-ship: oklch(0.72 0.16 65);
+  --section-ship-soft: oklch(0.97 0.04 75);
+  --section-pick: oklch(0.58 0.15 245);
+  --section-pick-soft: oklch(0.96 0.03 245);
+  --section-cut: oklch(0.65 0.16 142);
+  --section-cut-soft: oklch(0.96 0.03 145);
+  --scrim: oklch(0.21 0.03 258 / 0.25);
+  --modal-scrim: oklch(0.15 0.02 258 / 0.45);
+  --shadow-card: 0 1px 2px oklch(0.21 0.03 258 / 0.06);
+  --shadow-pop: 0 10px 30px oklch(0.21 0.03 258 / 0.16);
+  color-scheme: light;
+}
+
+.dark {
+  --background: oklch(0.17 0.015 258);
+  --foreground: oklch(0.94 0.008 247);
+  --card: oklch(0.215 0.02 258);
+  --primary: oklch(0.7 0.12 258);
+  --primary-hover: oklch(0.76 0.11 258);
+  --primary-foreground: oklch(0.17 0.02 258);
+  --accent: oklch(0.29 0.035 258);
+  --row-stripe: oklch(0.29 0.035 258 / 0.45);
+  --muted: oklch(0.245 0.02 258);
+  --muted-foreground: oklch(0.72 0.02 253);
+  --border: oklch(0.32 0.02 258);
+  --input: oklch(0.45 0.02 258);
+  --selection: oklch(0.7 0.12 258 / 0.18);
+  --pos-tint: oklch(0.62 0.17 145 / 0.2);
+  --pos-strong: oklch(0.76 0.17 145);
+  --neg: oklch(0.72 0.17 27);
+  --neg-tint: oklch(0.72 0.17 27 / 0.12);
+  --warn: oklch(0.8 0.13 75);
+  --warn-tint: oklch(0.72 0.16 65 / 0.2);
+  --section-ship-soft: oklch(0.27 0.04 70);
+  --section-pick-soft: oklch(0.26 0.04 245);
+  --section-cut-soft: oklch(0.26 0.04 145);
+  --shadow-card: none;
+  --shadow-pop: 0 10px 30px oklch(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-row-stripe: var(--row-stripe);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-selection: var(--selection);
+  --color-ebd-red: var(--ebd-red);
+  --color-pos: var(--pos);
+  --color-pos-tint: var(--pos-tint);
+  --color-pos-strong: var(--pos-strong);
+  --color-neg: var(--neg);
+  --color-neg-tint: var(--neg-tint);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
+  --color-state-action: var(--state-action);
+  --color-ship: var(--section-ship);
+  --color-ship-soft: var(--section-ship-soft);
+  --color-pick: var(--section-pick);
+  --color-pick-soft: var(--section-pick-soft);
+  --color-cut: var(--section-cut);
+  --color-cut-soft: var(--section-cut-soft);
+  --color-scrim: var(--scrim);
+  --color-modal-scrim: var(--modal-scrim);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+
+  /* App breakpoints: phone, sidebar-overlay, compact desktop */
+  --breakpoint-sm: 35rem;
+  --breakpoint-md: 56.25rem;
+  --breakpoint-lg: 68.75rem;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  a {
+    color: var(--primary);
+  }
+  a:hover {
+    color: var(--primary-hover);
+  }
+  input[type="checkbox"] {
+    accent-color: var(--primary);
+  }
+}
